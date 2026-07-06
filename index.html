@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIANA - Cutie Soft Girly Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f6f0ff;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, .font-cute {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        @media print {
+            body { background: #faf5ff !important; color: #4a1d96 !important; }
+            .no-print { display: none !important; }
+            .print-invoice { display: block !important; background: #faf5ff !important; }
+            .print-area-lilac { background: #f3e8ff !important; padding: 20px; border-radius: 20px; }
+            table { width: 100%; border-collapse: collapse; background: white !important; }
+            th { background-color: #d6bcfa !important; color: #4a1d96 !important; }
+            td, th { border: 2px dashed #e9d5ff !important; padding: 8px; }
+            #modal-nota { position: absolute !important; left: 0 !important; top: 0 !important; background: transparent !important; padding: 0 !important; }
+            #modal-nota .bg-white { box-shadow: none !important; border: none !important; max-height: none !important; }
+        }
+        
+        .print-invoice { display: none; }
+        .bg-girly-lilac { background-color: #eadaff; } 
+        .bg-lilac-paper { background-color: #f8f1ff; }
+        .border-lilac { border-color: #e9d5ff; }
+        
+        .logo-fallback {
+            background: linear-gradient(135deg, #fbcfe8, #d8b4fe);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; font-weight: bold; color: #4a1d96;
+            box-shadow: 0 4px 10px rgba(216, 180, 254, 0.4);
+        }
+
+        /* Mobile Viewport Container Constraint */
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #fdfaff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.15);
+            transition: background-color 0.3s ease;
+        }
+
+        /* Cute Chubby Input Fields */
+        input, select, textarea {
+            border-radius: 16px !important;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus {
+            border-color: #fbcfe8 !important;
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1) !important;
+        }
+
+        /* Custom Cute Top Tabs (Bentuk Awan Melengkung Lembut) */
+        .cute-tab-btn {
+            position: relative;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background-color: #f3e8ff;
+            color: #a78bfa;
+            font-family: 'Fredoka', sans-serif;
+            margin: 0 2px;
+            top: 4px;
+        }
+        .cute-tab-btn.active-tab {
+            background-color: #ffffff;
+            color: #6b21a8;
+            top: 0px;
+            padding-bottom: 12px;
+            box-shadow: 0 -4px 10px rgba(167, 139, 250, 0.1);
+            z-index: 10;
+        }
+
+        /* Dynamic Theme Classes */
+        body.theme-elegant { background-color: #1a1625 !important; color: #e2e8f0 !important; }
+        .theme-elegant .mobile-container { background-color: #241f31 !important; box-shadow: 0 0 30px rgba(0,0,0,0.5) !important; }
+        .theme-elegant main { background-color: #241f31 !important; }
+        .theme-elegant table, .theme-elegant tr, .theme-elegant th, .theme-elegant td { color: #f1f5f9 !important; }
+        .theme-elegant .bg-white { background-color: #2d263f !important; color: #f1f5f9 !important; }
+        .theme-elegant input, .theme-elegant select { background-color: #372f4c !important; border-color: #4a3f64 !important; color: #ffffff !important; }
+
+        body.theme-neutral { background-color: #f1f5f9 !important; color: #1e293b !important; }
+        .theme-neutral .mobile-container { background-color: #ffffff !important; box-shadow: 0 0 20px rgba(0,0,0,0.05) !important; }
+        .theme-neutral main { background-color: #ffffff !important; }
+        .theme-neutral table, .theme-neutral tr, .theme-neutral th, .theme-neutral td { color: #334155 !important; }
+        .theme-neutral .bg-white { background-color: #f8fafc !important; color: #1e293b !important; }
+        .theme-neutral input, .theme-neutral select { background-color: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+
+        /* Responsive Mobile Table Helper */
+        .mobile-stack-table table, 
+        .mobile-stack-table thead, 
+        .mobile-stack-table tbody, 
+        .mobile-stack-table th, 
+        .mobile-stack-table td, 
+        .mobile-stack-table tr { 
+            display: block; 
+        }
+        .mobile-stack-table thead { 
+            display: none; 
+        }
+        .mobile-stack-table tr {
+            margin-bottom: 1.2rem;
+            border: 2px dashed #f3e8ff;
+            border-radius: 24px;
+            background: white;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(243, 232, 255, 0.3);
+        }
+        .mobile-stack-table td { 
+            border: none !important;
+            position: relative;
+            padding-left: 45% !important; 
+            text-align: right !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+            border-bottom: 1px dashed #faf5ff !important;
+            font-size: 13px;
+        }
+        .theme-elegant .mobile-stack-table tr { background: #2d263f !important; border-color: #4a3f64 !important; }
+        .theme-neutral .mobile-stack-table tr { background: #f8fafc !important; border-color: #e2e8f0 !important; }
+        
+        .mobile-stack-table td:last-child {
+            border-bottom: none !important;
+            text-align: center !important;
+            padding-left: 0 !important;
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        .mobile-stack-table td:before { 
+            position: absolute;
+            top: 10px;
+            left: 14px;
+            width: 40%; 
+            padding-right: 10px; 
+            white-space: nowrap;
+            text-align: left;
+            font-weight: 700;
+            color: #7c3aed;
+            content: attr(data-label);
+            font-family: 'Fredoka', sans-serif;
+        }
+        .theme-elegant .mobile-stack-table td:before { color: #c084fc !important; }
+        .theme-neutral .mobile-stack-table td:before { color: #475569 !important; }
+    </style>
+</head>
+<body class="antialiased text-purple-950">
+
+    <div class="mobile-container">
+        
+        <div id="login-screen" class="w-full p-6 no-print my-auto">
+            <div class="bg-white/90 rounded-[32px] shadow-xl p-8 border-4 border-pink-100 text-center backdrop-blur-sm">
+                <div class="flex flex-col items-center mb-6">
+                    <div class="w-20 h-20 logo-fallback text-3xl shadow-lg mb-4 text-purple-700 font-cute">✨T✨</div>
+                    <h1 class="text-2xl font-black tracking-wide text-purple-900">TRIANA SYSTEM</h1>
+                    <p class="text-[11px] text-pink-400 uppercase tracking-widest font-bold">🌸 Solusi pinjaman & Investasi terpercaya! 🌸</p>
+                </div>
+                
+                <form onsubmit="handleLogin(event)" class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-bold text-purple-900 mb-1 ml-1 font-cute">🧁 Username / Nama User</label>
+                        <input type="text" id="login-username" required placeholder="Masukkan nama kamu..." class="w-full p-3.5 border-2 border-purple-100 rounded-2xl bg-purple-50/30 outline-none focus:ring-2 focus:ring-purple-300 font-medium text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-purple-900 mb-1 ml-1 font-cute">🔑 Kata Sandi</label>
+                        <div class="relative flex items-center">
+                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full p-3.5 pr-12 border-2 border-purple-100 rounded-2xl bg-purple-50/30 outline-none focus:ring-2 focus:ring-purple-300 font-medium text-sm">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-4 text-purple-300 hover:text-purple-500 focus:outline-none select-none text-xl z-10 cursor-pointer">
+                                <span id="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white p-3.5 rounded-2xl font-cute font-bold transition shadow-md hover:shadow-lg mt-4 text-sm transform hover:scale-[1.01]">Masuk Dashboard 💕</button>
+                </form>
+                <p class="text-[10px] text-purple-300 mt-8 font-medium">Hak Cipta © 2026 TRIANA Management. All lovely rights reserved.</p>
+            </div>
+        </div>
+
+        <div id="app-container" class="hidden no-print flex flex-col flex-1 pb-6">
+            
+            <header class="bg-gradient-to-r from-purple-100 to-pink-100 text-purple-900 p-4 sticky top-0 z-40 shadow-sm flex items-center justify-between border-b-2 border-pink-100">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 logo-fallback text-md shadow-inner font-cute">✨</div>
+                    <div>
+                        <h1 class="text-base font-black text-purple-800 tracking-wide">TRIANA</h1>
+                        <p class="text-[9px] text-purple-500 uppercase tracking-widest font-bold" id="current-user-label">Secure Finance</p>
+                    </div>
+                </div>
+                <button onclick="logoutSystem()" class="bg-pink-400/80 hover:bg-pink-500 text-white text-[11px] px-3 py-1.5 rounded-xl font-cute font-bold transition shadow-sm">🔒 Bye-bye</button>
+            </header>
+
+            <nav class="bg-gradient-to-b from-pink-50 to-purple-50 px-2 pt-3 flex items-end justify-between z-30 border-b-2 border-white shadow-sm shrink-0">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard-btn" class="cute-tab-btn flex-1 py-2 text-[11px] font-bold flex flex-col items-center justify-center">
+                    <span class="text-base mb-0.5">🏠</span><span>HOME</span>
+                </button>
+                <button onclick="switchTab('data')" id="tab-data-btn" class="cute-tab-btn flex-1 py-2 text-[11px] font-bold flex flex-col items-center justify-center">
+                    <span class="text-base mb-0.5">📊</span><span>DATA</span>
+                </button>
+                <button onclick="switchTab('rekap')" id="tab-rekap-btn" class="cute-tab-btn flex-1 py-2 text-[11px] font-bold flex flex-col items-center justify-center">
+                    <span class="text-base mb-0.5">💰</span><span>REKAP</span>
+                </button>
+                <button onclick="switchTab('donatur')" id="tab-donatur-btn" class="cute-tab-btn flex-1 py-2 text-[11px] font-bold flex flex-col items-center justify-center">
+                    <span class="text-base mb-0.5">🤝</span><span>MITRA</span>
+                </button>
+                <button onclick="switchTab('setting')" id="tab-setting-btn" class="cute-tab-btn flex-1 py-2 text-[11px] font-bold flex flex-col items-center justify-center">
+                    <span class="text-base mb-0.5">⚙️</span><span>SETTING</span>
+                </button>
+            </nav>
+
+            <main class="flex-1 p-4 space-y-4 overflow-y-auto bg-white">
+
+                <div id="tab-dashboard" class="bg-purple-50/40 rounded-[28px] p-5 border-2 border-purple-100/70 space-y-4">
+                    <div class="border-b border-purple-100 pb-3 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-lg font-bold text-purple-800 font-cute">✨ Dashboard Finansial ✨</h2>
+                            <p class="text-[11px] text-purple-400 font-medium">Ikhtisar modal penyertaan dan profit berjalan cantik.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="dashboard-filter-wrapper" class="hidden">
+                        <label class="block text-[11px] font-bold text-purple-800 uppercase mb-1 ml-1 font-cute">🎀 Pilih Tampilan Data</label>
+                        <select id="dashboard-filter-donatur" onchange="generateDashboardStats()" class="p-2.5 border-2 rounded-xl bg-white border-purple-200 text-purple-800 font-bold text-xs outline-none w-full shadow-sm"></select>
+                    </div>
+
+                    <div class="space-y-3.5 pt-1">
+                        <div class="bg-gradient-to-br from-purple-100/60 to-purple-50 border border-purple-200 p-4 rounded-2xl flex items-center justify-between shadow-sm">
+                            <div>
+                                <p class="text-[10px] font-bold text-purple-500 uppercase tracking-wider mb-0.5 font-cute">TOTAL MODAL</p>
+                                <h3 id="dash-total-modal" class="text-lg font-black text-purple-800 font-cute">Rp 0</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm">💼</div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-pink-100/60 to-pink-50 border border-pink-200 p-4 rounded-2xl flex items-center justify-between shadow-sm">
+                            <div>
+                                <p class="text-[10px] font-bold text-pink-500 uppercase tracking-wider mb-0.5 font-cute">DANA TERSEDIA</p>
+                                <h3 id="dash-dana-tersedia" class="text-lg font-black text-pink-700 font-cute">Rp 0</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm">🏦</div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-amber-50 to-amber-100/40 border border-amber-200 p-4 rounded-2xl flex items-center justify-between shadow-sm">
+                            <div>
+                                <p class="text-[10px] font-bold text-amber-600 uppercase tracking-wider mb-0.5 font-cute">DANA DI LUAR</p>
+                                <h3 id="dash-dana-diluar" class="text-lg font-black text-amber-700 font-cute">Rp 0</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm">💸</div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-4 rounded-2xl flex items-center justify-between shadow-sm">
+                            <div>
+                                <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-0.5 font-cute">TOTAL BUNGA MASUK</p>
+                                <h3 id="dash-bunga-masuk" class="text-lg font-black text-indigo-700 font-cute">Rp 0</h3>
+                            </div>
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-xl shadow-sm">📈</div>
+                        </div>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-purple-200 pt-4 space-y-2">
+                        <div class="flex items-center gap-1">
+                            <span class="text-base">⚠️</span>
+                            <h3 class="text-xs font-bold text-purple-950 uppercase tracking-wider font-cute">TAGIHAN BESOK / SEKARANG</h3>
+                        </div>
+                        <p class="text-[10px] text-rose-500 font-medium">Daftar nasabah aktif yang telah memasuki masa tagih (H-1 s.d jatuh tempo):</p>
+                        
+                        <div class="mobile-stack-table" id="container-tabel-tagihan-cepat">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="hidden"><tr><th></th></tr></thead>
+                                <tbody id="dashboard-tagih-body" class="text-purple-900 font-medium">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-data" class="hidden bg-purple-50/40 rounded-[28px] p-4 border-2 border-purple-100/70 space-y-4">
+                    <div class="flex flex-col gap-2">
+                        <h2 class="text-lg font-bold text-purple-800 font-cute">🍭 Pinjaman Nasabah</h2>
+                        <button id="btn-pemicu-modal" onclick="openInputModal()" class="hidden bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white px-3 py-3 rounded-2xl font-cute font-bold text-xs shadow-md transition flex items-center gap-1.5 justify-center w-full">
+                            <span>📝</span> Tambah Pinjaman Baru
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 gap-2 bg-white/80 p-3 rounded-2xl border-2 border-purple-100">
+                        <input type="text" id="search-input" oninput="searchData()" placeholder="🔍 Cari nama nasabah lucu..." class="p-2.5 border-2 border-purple-100 bg-white text-xs outline-none w-full">
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="filter-status" onchange="searchData()" class="p-2.5 border-2 border-purple-100 bg-white text-xs outline-none w-full">
+                                <option value="Semua">-- Semua Status --</option>
+                                <option value="Belum Lunas">Belum Lunas</option>
+                                <option value="Lunas">Lunas</option>
+                            </select>
+                            <select id="filter-ket" onchange="searchData()" class="p-2.5 border-2 border-purple-100 bg-white text-xs outline-none w-full">
+                                <option value="Semua">-- Semua Keterangan --</option>
+                                <option value="Running">Running</option>
+                                <option value="TAGIH">TAGIH</option>
+                                <option value="Selesai">Selesai</option>
+                            </select>
+                        </div>
+                        <select id="filter-donatur" onchange="searchData()" class="p-2.5 border-2 border-purple-200 bg-purple-50/30 text-purple-800 font-bold text-xs outline-none w-full"></select>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button onclick="window.print()" class="bg-purple-400 hover:bg-purple-500 text-white py-2 rounded-xl font-cute text-xs shadow-sm">🖨️ Cetak PDF</button>
+                            <button onclick="downloadJPG('container-tabel-pinjaman', 'Data_Pinjaman_Triana')" class="bg-pink-400 hover:bg-pink-500 text-white py-2 rounded-xl font-cute text-xs shadow-sm">🖼️ Simpan JPG</button>
+                        </div>
+                    </div>
+                    
+                    <div id="container-tabel-pinjaman" class="print-area-lilac bg-lilac-paper p-1 rounded-2xl mobile-stack-table">
+                        <div class="bg-white p-2 rounded-xl">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="hidden"><tr><th></th></tr></thead>
+                                <tbody id="loan-table-body" class="text-purple-900"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-rekap" class="hidden bg-purple-50/40 rounded-[28px] p-4 border-2 border-purple-100/70 space-y-4">
+                    <div class="flex justify-between items-center border-b border-purple-100 pb-2">
+                        <div>
+                            <h2 class="text-lg font-bold text-purple-800 font-cute">💖 Rekap Keuntungan</h2>
+                            <p class="text-[11px] text-purple-400 font-medium">Laporan bunga bulanan yang berkilau.</p>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="window.print()" class="bg-purple-400 hover:bg-purple-500 text-white px-3 py-1.5 rounded-xl font-cute text-xs shadow-sm">🖨️ PDF</button>
+                            <button onclick="downloadJPG('container-rekap-bulanan', 'Rekap_Bulanan_Triana')" class="bg-pink-400 hover:bg-pink-500 text-white px-3 py-1.5 rounded-xl font-cute text-xs shadow-sm">🖼️ JPG</button>
+                        </div>
+                    </div>
+                    
+                    <div id="container-rekap-bulanan" class="print-area-lilac bg-lilac-paper p-1 rounded-2xl mobile-stack-table">
+                        <div class="bg-white p-2 rounded-xl">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="hidden"><tr><th></th></tr></thead>
+                                <tbody id="rekap-table-body" class="text-purple-900 font-medium"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-donatur" class="hidden bg-purple-50/40 rounded-[28px] p-4 border-2 border-purple-100/70 space-y-4">
+                    <div class="flex justify-between items-center border-b border-purple-100 pb-2">
+                        <div>
+                            <h2 class="text-lg font-bold text-purple-800 font-cute">🌸 Mitra Donatur</h2>
+                            <p class="text-[11px] text-purple-400 font-medium">Ringkasan manis investasi awal.</p>
+                        </div>
+                        <button id="btn-tambah-donatur" onclick="showAddDonaturModal()" class="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-3 py-2 rounded-xl font-cute font-bold text-xs shadow-sm">+ Donatur</button>
+                    </div>
+                    
+                    <div class="mobile-stack-table">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="hidden"><tr><th></th></tr></thead>
+                            <tbody id="donatur-table-body" class="font-medium text-purple-900"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="admin-user-management-section" class="border-t-2 border-purple-100 pt-4 hidden space-y-3">
+                        <div class="flex flex-col gap-1.5">
+                            <h3 class="text-xs font-bold text-purple-900 font-cute">👥 Hak Akses & Sandi Akun</h3>
+                            <button onclick="addNewUserPrompt()" class="bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-xl font-cute text-xs shadow-sm w-full">+ Akun Baru</button>
+                        </div>
+                        
+                        <div class="mobile-stack-table">
+                            <table class="w-full text-left border-collapse bg-white rounded-2xl overflow-hidden border-2 border-purple-100">
+                                <thead class="hidden"><tr><th></th></tr></thead>
+                                <tbody id="user-management-table-body" class="font-medium text-purple-900"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="wrapper-peminjam-donatur" class="border-t-2 border-dashed border-purple-200 pt-4">
+                        <div class="flex flex-col gap-2 mb-3">
+                            <h3 class="text-xs font-bold text-purple-900 font-cute">📋 Detail Transaksi Nasabah</h3>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="window.print()" class="bg-purple-400 hover:bg-purple-500 text-white py-1.5 rounded-xl font-cute text-xs">🖨️ Cetak</button>
+                                <button onclick="downloadJPG('container-peminjam-donatur', 'List_Peminjam_Donatur')" class="bg-pink-400 hover:bg-pink-500 text-white py-1.5 rounded-xl font-cute text-xs">🖼️ JPG</button>
+                            </div>
+                        </div>
+
+                        <div id="container-peminjam-donatur" class="print-area-lilac bg-lilac-paper p-1 rounded-2xl mobile-stack-table">
+                            <div class="bg-white p-2 rounded-xl shadow-sm">
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="hidden"><tr><th></th></tr></thead>
+                                    <tbody id="peminjam-donatur-body" class="text-purple-900 font-medium"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-setting" class="hidden bg-purple-50/40 rounded-[28px] p-5 border-2 border-purple-100/70 space-y-4">
+                    <div class="border-b border-purple-100 pb-3">
+                        <h2 class="text-lg font-bold text-purple-800 font-cute">⚙️ Pengaturan Tema</h2>
+                        <p class="text-[11px] text-purple-400 font-medium">Ubah suasana dashboard finansial kamu secara instan.</p>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <label class="block text-[11px] font-bold text-purple-800 uppercase ml-1 font-cute">🎨 Pilih Tema Aplikasi</label>
+                        
+                        <button onclick="gantiTema('girly')" class="w-full text-left p-4 bg-white hover:bg-pink-50/40 border-2 border-purple-100 rounded-2xl flex items-center justify-between shadow-sm transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-200 to-pink-200 border border-purple-300"></div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-purple-900 font-cute">🌸 Cutie Soft Girly</h4>
+                                    <p class="text-[10px] text-purple-400">Nuansa Lilac & Pink pastel bawaan.</p>
+                                </div>
+                            </div>
+                            <span id="check-girly" class="text-purple-600 font-bold text-xs">✨ Aktif</span>
+                        </button>
+
+                        <button onclick="gantiTema('elegant')" class="w-full text-left p-4 bg-white hover:bg-purple-900/10 border-2 border-purple-100 rounded-2xl flex items-center justify-between shadow-sm transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-neutral-800 to-purple-900 border border-purple-400"></div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-purple-900 font-cute">✨ Elegant Midnight Rose</h4>
+                                    <p class="text-[10px] text-purple-400">Nuansa gelap eksklusif & mewah.</p>
+                                </div>
+                            </div>
+                            <span id="check-elegant" class="text-purple-600 font-bold text-xs hidden">✨ Aktif</span>
+                        </button>
+
+                        <button onclick="gantiTema('neutral')" class="w-full text-left p-4 bg-white hover:bg-slate-100 border-2 border-purple-100 rounded-2xl flex items-center justify-between shadow-sm transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-400 border border-slate-400"></div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800 font-cute">☁️ Neutral Minimalist</h4>
+                                    <p class="text-[10px] text-slate-400">Bersih, netral, dan profesional.</p>
+                                </div>
+                            </div>
+                            <span id="check-neutral" class="text-slate-600 font-bold text-xs hidden">✨ Aktif</span>
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+    <div id="modal-input-pinjaman" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-sm rounded-[32px] shadow-2xl overflow-hidden border-4 border-purple-100 flex flex-col max-h-[90vh]">
+            
+            <div class="bg-gradient-to-r from-purple-300 to-pink-300 text-purple-900 p-4 flex justify-between items-center shrink-0 border-b-2 border-pink-100">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🎀</span>
+                    <h2 id="form-title" class="text-sm font-bold font-cute tracking-wide">Tambah Pinjaman</h2>
+                </div>
+                <button onclick="closeInputModal()" class="w-8 h-8 rounded-full bg-white/60 text-purple-900 font-bold flex items-center justify-center text-sm shadow-sm">✕</button>
+            </div>
+
+            <form id="loan-form" onsubmit="saveData(event)" class="p-5 overflow-y-auto space-y-3.5 text-xs">
+                <input type="hidden" id="edit-id">
+                
+                <div>
+                    <label class="block text-[11px] font-bold text-purple-800 uppercase mb-1 font-cute">Nama Nasabah</label>
+                    <input type="text" id="nama" required placeholder="Nama lengkap..." class="w-full p-2.5 border-2 border-purple-100 outline-none bg-purple-50/20 font-medium text-xs">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-purple-800 uppercase mb-1 font-cute">Sumber Dana (Donatur)</label>
+                    <select id="sumber_donatur" required class="w-full p-2.5 border-2 border-purple-200 outline-none bg-white font-bold text-purple-800 text-xs"></select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-bold text-purple-800 uppercase mb-1 font-cute">Tanggal Ambil</label>
+                        <input type="date" id="tgl_ambil" required class="w-full p-2 border-2 border-purple-100 outline-none bg-white text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-purple-800 uppercase mb-1 font-cute">Tanggal Tempo</label>
+                        <input type="date" id="tgl_tempo" required class="w-full p-2 border-2 border-purple-100 outline-none bg-white text-xs">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[10px] font-bold text-purple-800 uppercase mb-1 font-cute">Tenor</label>
+                        <div class="relative flex items-center">
+                            <input type="number" id="tenor" required min="1" placeholder="1" class="w-full p-2 pr-6 border-2 border-purple-100 outline-none bg-white text-xs">
+                            <span class="absolute right-2 text-[10px] text-purple-300 font-bold font-cute">Bln</span>
+                        </div>
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-[10px] font-bold text-purple-800 uppercase mb-1 font-cute">Jumlah Pinjam (Rp)</label>
+                        <input type="number" id="jumlah_pinjam" required oninput="calculateTotalForm()" placeholder="Contoh: 1000000" class="w-full p-2 border-2 border-purple-100 outline-none bg-white font-bold text-xs">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 bg-pink-50/30 p-3 rounded-2xl border-2 border-pink-100/60">
+                    <div>
+                        <label class="block text-[10px] font-bold text-pink-600 uppercase mb-1 font-cute">Bunga (%)</label>
+                        <input type="number" id="bunga" required step="0.1" oninput="calculateTotalForm()" placeholder="10" class="w-full p-2 border-2 border-pink-200 rounded-xl outline-none bg-white font-bold text-xs text-pink-700">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-purple-800 uppercase mb-1 font-cute">Total Kembali</label>
+                        <input type="text" id="total" readonly placeholder="Rp 0" class="w-full p-2 bg-purple-100/40 border-2 border-purple-200 rounded-xl font-black text-xs text-purple-900 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-purple-800 uppercase mb-1 font-cute">Status Pinjaman</label>
+                    <select id="status" class="w-full p-2.5 border-2 border-purple-100 outline-none bg-white font-bold text-xs">
+                        <option value="Belum Lunas">❌ Belum Lunas</option>
+                        <option value="Lunas">✅ Lunas</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold text-purple-800 uppercase mb-1 font-cute">Keterangan Tagih (Otomatis)</label>
+                    <input type="text" id="form-ket-preview" readonly placeholder="Akan dihitung otomatis berdasarkan tanggal" class="w-full p-2.5 bg-gray-50 border-2 border-purple-100 outline-none font-bold text-purple-400 text-xs text-center">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-purple-100 shrink-0">
+                    <button type="button" onclick="closeInputModal()" class="bg-purple-100 text-purple-700 px-4 py-2 rounded-xl font-cute font-bold">Batal</button>
+                    <button type="submit" id="btn-submit" class="bg-gradient-to-r from-purple-400 to-pink-400 text-white px-5 py-2 rounded-xl font-cute font-bold shadow-sm">Simpan ✨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-nota" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-3 no-print hidden">
+        <div class="bg-white w-full max-w-md rounded-[32px] shadow-2xl overflow-hidden border-4 border-purple-100 flex flex-col max-h-[92vh]">
+            <div class="bg-gradient-to-r from-purple-300 to-pink-300 text-purple-900 p-3 flex justify-between items-center shrink-0 border-b-2 border-pink-100">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm">📄</span>
+                    <h2 class="text-xs font-bold tracking-wide uppercase font-cute">Pratinjau Dokumen</h2>
+                </div>
+                <button onclick="closeNotaModal()" class="w-7 h-7 rounded-full bg-white/60 text-purple-900 font-bold flex items-center justify-center text-xs shadow-sm">✕</button>
+            </div>
+            
+            <div class="p-3 overflow-y-auto flex-1 bg-[#fefcff]">
+                <div id="invoice-capture-zone" class="invoice-box border-2 border-pink-100 rounded-2xl p-4 bg-lilac-paper shadow-sm text-purple-950 text-xs">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-9 h-9 logo-fallback text-md font-cute">✨</div>
+                            <div>
+                                <h1 class="text-sm font-black text-purple-900 tracking-wide font-cute">TRIANA</h1>
+                                <p class="text-[7px] text-pink-500 uppercase font-bold">Management Portal</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <h2 id="invoice-main-title" class="text-xs font-black text-purple-600 tracking-wider font-cute">INVOICE</h2>
+                            <p class="text-[9px] text-purple-400">No: <span id="inv-no" class="font-bold">#</span></p>
+                        </div>
+                    </div>
+                    <hr class="border-2 border-dashed border-purple-100 my-2">
+
+                    <div class="grid grid-cols-2 gap-2 mb-4 text-[10px] text-purple-900">
+                        <div>
+                            <p id="inv-recipient-title" class="text-pink-400 uppercase font-bold text-[8px] font-cute">Yth:</p>
+                            <p class="text-xs font-bold text-purple-900 font-cute" id="inv-nama">Nama</p>
+                            <p id="inv-sub-recipient" class="text-purple-400">Mitra Bersama</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-purple-300 uppercase font-bold text-[8px] font-cute">Tanggal Cetak:</p>
+                            <p id="inv-tgl-cetak" class="font-bold">--</p>
+                            <p id="inv-meta-1" class="mt-0.5"></p>
+                            <p id="inv-meta-2"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl overflow-hidden border-2 border-purple-100 mb-4">
+                        <table class="w-full text-left border-collapse text-[11px]">
+                            <thead id="inv-table-head" class="bg-purple-300 text-purple-900 font-cute"></thead>
+                            <tbody id="inv-table-body" class="text-purple-900 bg-white"></tbody>
+                            <tfoot id="inv-table-foot" class="font-bold bg-purple-400 text-white"></tfoot>
+                        </table>
+                    </div>
+
+                    <div class="bg-white/80 p-3 rounded-2xl border-2 border-purple-100 mb-4 space-y-2">
+                        <p class="text-[9px] font-bold text-purple-700 uppercase font-cute">💳 Metode Pembayaran Resmi:</p>
+                        <div class="space-y-1.5 text-[11px]">
+                            <div class="bg-white p-2 rounded-xl border border-purple-100 flex items-center justify-between">
+                                <div><span class="bg-purple-400 text-white px-1.5 py-0.5 text-[9px] font-bold rounded-lg">BCA</span> <span class="font-bold ml-1 text-purple-900">3780710671</span></div>
+                                <div class="text-[9px] text-pink-500">a.n Risma Triana</div>
+                            </div>
+                            <div class="bg-white p-2 rounded-xl border border-purple-100 flex items-center justify-between">
+                                <div><span class="bg-pink-400 text-white px-1.5 py-0.5 text-[9px] font-bold rounded-lg">DANA</span> <span class="font-bold ml-1 text-purple-900">085720750516</span></div>
+                                <div class="text-[9px] text-pink-500">a.n Risma Triana</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-center text-[10px] text-purple-900 pt-2">
+                        <div><p class="mb-10 font-cute text-purple-400">TRIANA</p><p class="font-bold border-t-2 border-purple-200 border-dashed pt-0.5 w-24">Management</p></div>
+                        <div><p class="mb-10 font-cute text-purple-400">Penerima Kontrak</p><p class="font-bold border-t-2 border-purple-200 border-dashed pt-0.5 w-24" id="inv-nama-tandatangan">Nama</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 bg-purple-50/50 border-t flex justify-end gap-1.5 shrink-0 text-xs">
+                <button onclick="closeNotaModal()" class="bg-purple-100 text-purple-700 px-3 py-1.5 rounded-xl font-cute font-bold">Tutup</button>
+                <button onclick="window.print()" class="bg-purple-400 text-white px-3 py-1.5 rounded-xl font-cute font-bold shadow-sm">🖨️ Cetak</button>
+                <button onclick="downloadJPG('invoice-capture-zone', 'Nota_Invoice_Triana')" class="bg-pink-400 text-white px-3 py-1.5 rounded-xl font-cute font-bold shadow-sm">🖼️ JPG</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultDonatur = [
+            { nama: "ARKAM", modal: 5000000 },
+            { nama: "OCTA", modal: 3000000 },
+            { nama: "UCY127", modal: 5000000 }
+        ];
+
+        const defaultCredentials = {
+            "ADMIN": "admin123",
+            "ARKAM": "arkam77",
+            "OCTA": "octa88",
+            "UCY127": "ucy99"
+        };
+
+        let donaturData = JSON.parse(localStorage.getItem('donateurs')) || defaultDonatur;
+        let userCredentials = JSON.parse(localStorage.getItem('user_credentials')) || defaultCredentials;
+
+        let loanData = JSON.parse(localStorage.getItem('loans')) || [
+            {
+                nama: "Budi Santoso",
+                sumber_donatur: "ARKAM",
+                tgl_ambil: "2026-05-10",
+                tgl_tempo: "2026-06-06",
+                tenor: 1,
+                jumlah_pinjam: 1000000,
+                bunga: 10,
+                status: "Belum Lunas"
+            },
+            {
+                nama: "Siti Rahma",
+                sumber_donatur: "OCTA",
+                tgl_ambil: "2026-05-01",
+                tgl_tempo: "2026-06-05",
+                tenor: 1,
+                jumlah_pinjam: 1500000,
+                bunga: 10,
+                status: "Belum Lunas"
+            }
+        ];
+        
+        let currentUser = null; 
+        const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+        function hitungKeteranganNasabah(item) {
+            if (item.status === 'Lunas') {
+                return { teks: "Selesai", kelas: "bg-purple-100 text-purple-700 border-purple-200" };
+            }
+
+            if (!item.tgl_tempo) return { teks: "Running", kelas: "bg-emerald-50 text-emerald-700 border-emerald-200" };
+
+            const hariIni = new Date();
+            hariIni.setHours(0,0,0,0);
+
+            const tglTempo = new Date(item.tgl_tempo);
+            tglTempo.setHours(0,0,0,0);
+
+            const selisihWaktu = tglTempo.getTime() - hariIni.getTime();
+            const selisihHari = Math.ceil(selisihWaktu / (1000 * 60 * 60 * 24));
+
+            if (selisihHari <= 1) {
+                return { teks: "TAGIH", kelas: "bg-rose-100 text-rose-700 border-rose-300 animate-pulse font-black" };
+            } else {
+                return { teks: "Running", kelas: "bg-emerald-50 text-emerald-600 border-emerald-100" };
+            }
+        }
+
+        function openInputModal() {
+            if(currentUser !== "ADMIN") return;
+            document.getElementById('form-title').innerText = "Tambah Pinjaman Baru";
+            document.getElementById('modal-input-pinjaman').classList.remove('hidden');
+            
+            document.getElementById('tgl_tempo').addEventListener('change', updateFormKetPreview);
+            document.getElementById('status').addEventListener('change', updateFormKetPreview);
+        }
+
+        function updateFormKetPreview() {
+            const tglTempoVal = document.getElementById('tgl_tempo').value;
+            const statusVal = document.getElementById('status').value;
+            const previewInput = document.getElementById('form-ket-preview');
+            
+            if(!tglTempoVal) return;
+            const mockItem = { tgl_tempo: tglTempoVal, status: statusVal };
+            const hasil = hitungKeteranganNasabah(mockItem);
+            
+            previewInput.value = hasil.teks;
+            if(hasil.teks === 'TAGIH') {
+                previewInput.className = "w-full p-2.5 bg-rose-50 border-2 border-rose-300 outline-none font-black text-rose-600 text-xs text-center rounded-2xl";
+            } else if(hasil.teks === 'Selesai') {
+                previewInput.className = "w-full p-2.5 bg-purple-100 border-2 border-purple-200 outline-none font-bold text-purple-700 text-xs text-center rounded-2xl";
+            } else {
+                previewInput.className = "w-full p-2.5 bg-emerald-50 border-2 border-emerald-200 outline-none font-bold text-emerald-600 text-xs text-center rounded-2xl";
+            }
+        }
+
+        function closeInputModal() {
+            resetForm();
+            document.getElementById('modal-input-pinjaman').classList.add('hidden');
+        }
+
+        function closeNotaModal() {
+            document.getElementById('modal-nota').classList.add('hidden');
+        }
+
+        function downloadJPG(elementId, filename) {
+            const elemen = document.getElementById(elementId);
+            const tombolAksi = elemen.querySelectorAll('.no-print');
+            tombolAksi.forEach(btn => btn.style.display = 'none');
+
+            html2canvas(elemen, {
+                backgroundColor: "#fcf8ff", 
+                scale: 2, 
+                useCORS: true
+            }).then(canvas => {
+                tombolAksi.forEach(btn => btn.style.display = '');
+                const link = document.createElement('a');
+                link.download = `${filename}_${new Date().toISOString().slice(0,10)}.jpg`;
+                link.href = canvas.toDataURL('image/jpeg', 0.9);
+                link.click();
+            }).catch(err => {
+                alert("Gagal memproses file JPG. Silakan coba lagi.");
+                tombolAksi.forEach(btn => btn.style.display = '');
+            });
+        }
+
+        function togglePasswordVisibility() {
+            const passField = document.getElementById('login-password');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (passField.type === "password") {
+                passField.type = "text";
+                eyeIcon.innerText = "🙈";
+            } else {
+                passField.type = "password";
+                eyeIcon.innerText = "👁️";
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const userInput = document.getElementById('login-username').value.trim().toUpperCase();
+            const passInput = document.getElementById('login-password').value.trim();
+
+            if (userCredentials[userInput] && userCredentials[userInput] === passInput) {
+                currentUser = userInput;
+                populateSelects();
+                
+                if(currentUser === "ADMIN") {
+                    document.getElementById('current-user-label').innerText = "Admin Utama ✨";
+                    document.getElementById('btn-tambah-donatur').style.display = 'block';
+                    document.getElementById('btn-pemicu-modal').classList.remove('hidden');
+                    document.getElementById('admin-user-management-section').classList.remove('hidden');
+                    document.getElementById('dashboard-filter-wrapper').classList.remove('hidden');
+                } else {
+                    document.getElementById('current-user-label').innerText = "Mitra: " + currentUser;
+                    document.getElementById('btn-tambah-donatur').style.display = 'none';
+                    document.getElementById('btn-pemicu-modal').classList.add('hidden');
+                    document.getElementById('admin-user-management-section').classList.add('hidden');
+                    document.getElementById('dashboard-filter-wrapper').classList.add('hidden');
+                }
+
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('app-container').classList.remove('hidden');
+                
+                switchTab('dashboard');
+            } else {
+                alert("Username atau kata sandi salah!");
+            }
+        }
+
+        function logoutSystem() {
+            currentUser = null;
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-password').type = "password";
+            document.getElementById('eye-icon').innerText = "👁️";
+            
+            document.getElementById('app-container').classList.add('hidden');
+            document.getElementById('modal-nota').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function calculateTotalForm() {
+            const jumlah = parseFloat(document.getElementById('jumlah_pinjam').value) || 0;
+            const bungaPersen = parseFloat(document.getElementById('bunga').value) || 0;
+            const totalBayar = jumlah + (jumlah * (bungaPersen / 100));
+            document.getElementById('total').value = 'Rp ' + formatRupiah(totalBayar);
+        }
+
+        function formatRupiah(angka) {
+            return String(Math.round(angka)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function populateSelects() {
+            const sDonatur = document.getElementById('sumber_donatur');
+            const fDonatur = document.getElementById('filter-donatur');
+            const dbDonatur = document.getElementById('dashboard-filter-donatur');
+            
+            if(sDonatur) sDonatur.innerHTML = '';
+            if(fDonatur) fDonatur.innerHTML = '';
+            if(dbDonatur) dbDonatur.innerHTML = '<option value="Semua">🌐 Semua Donatur</option>';
+            
+            if (currentUser === null || currentUser === "ADMIN") {
+                if(fDonatur) fDonatur.innerHTML = '<option value="Semua">-- Filter Semua Donatur --</option>';
+                donaturData.forEach(d => {
+                    if(sDonatur) sDonatur.innerHTML += `<option value="${d.nama.toUpperCase()}">${d.nama.toUpperCase()}</option>`;
+                    if(fDonatur) fDonatur.innerHTML += `<option value="${d.nama.toUpperCase()}">${d.nama.toUpperCase()}</option>`;
+                    if(dbDonatur) dbDonatur.innerHTML += `<option value="${d.nama.toUpperCase()}">👤 ${d.nama.toUpperCase()}</option>`;
+                });
+                if(fDonatur) fDonatur.disabled = false;
+            } else {
+                if(fDonatur) {
+                    fDonatur.innerHTML = `<option value="${currentUser}" selected>Donatur: ${currentUser}</option>`;
+                    fDonatur.disabled = true; 
+                }
+            }
+        }
+
+        function switchTab(tab) {
+            const tabs = ['dashboard', 'data', 'rekap', 'donatur', 'setting'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}-btn`);
+                const el = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = "cute-tab-btn flex-1 py-2 text-[11px] font-bold flex flex-col items-center justify-center active-tab";
+                    el.classList.remove('hidden');
+                } else {
+                    btn.className = "cute-tab-btn flex-1 py-2 text-[11px] font-bold flex flex-col items-center justify-center";
+                    el.classList.add('hidden');
+                }
+            });
+
+            if (tab === 'dashboard') generateDashboardStats();
+            if (tab === 'data') searchData();
+            if (tab === 'rekap') generateMonthlyRecap();
+            if (tab === 'donatur') {
+                calculateDonaturKas();
+                renderUserManagementTable();
+            }
+        }
+
+        function generateDashboardStats() {
+            let selectedTarget = currentUser;
+            if (currentUser === "ADMIN") {
+                selectedTarget = document.getElementById('dashboard-filter-donatur').value;
+            }
+
+            let totalModal = 0;
+            let danaDiLuar = 0;
+            let totalBungaMasuk = 0;
+
+            if (selectedTarget === "Semua") {
+                donaturData.forEach(d => totalModal += d.modal);
+                loanData.forEach(item => {
+                    const untungBunga = item.jumlah_pinjam * (item.bunga / 100);
+                    if (item.status === 'Belum Lunas') danaDiLuar += item.jumlah_pinjam;
+                    if (item.status === 'Lunas') totalBungaMasuk += untungBunga;
+                });
+            } else {
+                const matchedDonatur = donaturData.find(d => d.nama.toUpperCase() === selectedTarget.toUpperCase());
+                if (matchedDonatur) totalModal = matchedDonatur.modal;
+
+                loanData.forEach(item => {
+                    const donaturAsli = (item.sumber_donatur || 'ARKAM').toUpperCase();
+                    if (donaturAsli === selectedTarget.toUpperCase()) {
+                        const untungBunga = item.jumlah_pinjam * (item.bunga / 100);
+                        if (item.status === 'Belum Lunas') danaDiLuar += item.jumlah_pinjam;
+                        if (item.status === 'Lunas') totalBungaMasuk += untungBunga;
+                    }
+                });
+            }
+
+            let danaTersedia = totalModal - danaDiLuar + totalBungaMasuk;
+
+            document.getElementById('dash-total-modal').innerText = 'Rp ' + formatRupiah(totalModal);
+            document.getElementById('dash-dana-tersedia').innerText = 'Rp ' + formatRupiah(danaTersedia);
+            document.getElementById('dash-dana-diluar').innerText = 'Rp ' + formatRupiah(danaDiLuar);
+            document.getElementById('dash-bunga-masuk').innerText = 'Rp ' + formatRupiah(totalBungaMasuk);
+
+            renderDashboardTagihanCepat(selectedTarget);
+        }
+
+        function renderDashboardTagihanCepat(filterDonaturValue) {
+            const dbTagihBody = document.getElementById('dashboard-tagih-body');
+            if(!dbTagihBody) return;
+            dbTagihBody.innerHTML = '';
+
+            let listTagihan = loanData.filter(item => {
+                const donaturAsli = (item.sumber_donatur || 'ARKAM').toUpperCase();
+                if(currentUser !== "ADMIN" && currentUser !== donaturAsli) return false;
+                if(currentUser === "ADMIN" && filterDonaturValue !== "Semua" && filterDonaturValue !== donaturAsli) return false;
+
+                const infoKet = hitungKeteranganNasabah(item);
+                return infoKet.teks === "TAGIH";
+            });
+
+            if(listTagihan.length === 0) {
+                dbTagihBody.innerHTML = `<tr><td class="p-4 text-center text-purple-400 bg-white border border-purple-100 rounded-2xl text-[11px]">🎉 Yeay! Tidak ada tagihan jatuh tempo hari ini/besok. Semua aman terkendali!</td></tr>`;
+                return;
+            }
+
+            listTagihan.forEach(item => {
+                const totalTagihan = item.jumlah_pinjam + (item.jumlah_pinjam * (item.bunga / 100));
+                const realIndex = loanData.indexOf(item);
+
+                dbTagihBody.innerHTML += `
+                    <tr class="border-b bg-white">
+                        <td data-label="Nama Nasabah" class="font-bold text-rose-600 font-cute">⚠️ ${item.nama}</td>
+                        <td data-label="Donatur Pemilik" class="font-bold text-purple-600">${(item.sumber_donatur || 'ARKAM').toUpperCase()}</td>
+                        <td data-label="Jatuh Tempo" class="text-rose-500 font-black tracking-wide">${item.tgl_tempo.split('-').reverse().join('/')}</td>
+                        <td data-label="Total Harus Bayar" class="font-black text-purple-900 text-xs">Rp ${formatRupiah(totalTagihan)}</td>
+                        <td data-label="Status Ket">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 animate-pulse">TAGIH</span>
+                        </td>
+                        <td data-label="Aksi Cepat">
+                            <div class="flex gap-1 justify-center">
+                                <button onclick="generateInvoice(${realIndex})" class="bg-purple-400 text-white px-2.5 py-1 rounded-xl text-[11px] font-cute">📄 Nota</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- MANAJEMEN DONATUR (DIFUNGSIKAN PENUH) ---
+        function showAddDonaturModal() {
+            if(currentUser !== "ADMIN") { alert("Akses Ditolak."); return; }
+            const nama = prompt("Masukkan Nama Donatur Baru:").toUpperCase().trim();
+            if (!nama) return;
+            
+            if(donaturData.some(d => d.nama === nama)) {
+                alert("Nama donatur tersebut sudah ada!");
+                return;
+            }
+            
+            const modal = parseFloat(prompt("Masukkan Modal Awal Dana (Rp):")) || 0;
+            donaturData.push({ nama, modal });
+            localStorage.setItem('donateurs', JSON.stringify(donaturData));
+
+            if(!userCredentials[nama]) {
+                userCredentials[nama] = "12345"; 
+                localStorage.setItem('user_credentials', JSON.stringify(userCredentials));
+            }
+            
+            populateSelects(); 
+            calculateDonaturKas();
+            renderUserManagementTable();
+            alert(`Donatur ${nama} berhasil ditambahkan! ✨`);
+        }
+
+        function editDonatur(index) {
+            if(currentUser !== "ADMIN") return;
+            const d = donaturData[index];
+            const newModal = prompt(`Ubah nilai modal awal untuk ${d.nama}:`, d.modal);
+            if (newModal !== null) {
+                donaturData[index].modal = parseFloat(newModal) || 0;
+                localStorage.setItem('donateurs', JSON.stringify(donaturData));
+                calculateDonaturKas();
+                generateDashboardStats();
+            }
+        }
+
+        function deleteDonatur(index) {
+            if(currentUser !== "ADMIN") return;
+            const namaDonatur = donaturData[index].nama;
+            if (confirm(`Hapus donatur ${namaDonatur}? Seluruh riwayat credential login juga akan dicabut.`)) {
+                donaturData.splice(index, 1);
+                localStorage.setItem('donateurs', JSON.stringify(donaturData));
+                
+                if(userCredentials[namaDonatur]) {
+                    delete userCredentials[namaDonatur];
+                    localStorage.setItem('user_credentials', JSON.stringify(userCredentials));
+                }
+                
+                populateSelects(); 
+                calculateDonaturKas();
+                renderUserManagementTable();
+                generateDashboardStats();
+            }
+        }
+
+        function calculateDonaturKas() {
+            const body = document.getElementById('donatur-table-body');
+            if(!body) return;
+            body.innerHTML = '';
+
+            let targetDonaturDetail = "";
+            if (currentUser !== "ADMIN") {
+                targetDonaturDetail = currentUser;
+            } else {
+                targetDonaturDetail = donaturData[0] ? donaturData[0].nama : '';
+            }
+
+            donaturData.forEach((d, index) => {
+                if (currentUser !== "ADMIN" && currentUser !== d.nama) return; 
+
+                let dipinjam = 0;
+                let profit = 0;
+
+                loanData.forEach(item => {
+                    const donaturAsli = (item.sumber_donatur || 'ARKAM').toUpperCase();
+                    if (donaturAsli === d.nama.toUpperCase()) {
+                        const untungBunga = item.jumlah_pinjam * (item.bunga / 100);
+                        if (item.status === 'Belum Lunas') dipinjam += item.jumlah_pinjam;
+                        if (item.status === 'Lunas') profit += untungBunga;
+                    }
+                });
+
+                const sisaKas = d.modal - dipinjam + profit;
+                const adminActions = currentUser === "ADMIN" ? `
+                    <button onclick="editDonatur(${index})" class="bg-amber-400 text-white px-2 py-1 rounded-xl text-xs font-cute">Edit</button>
+                    <button onclick="deleteDonatur(${index})" class="bg-rose-400 text-white px-2 py-1 rounded-xl text-xs font-cute">Hapus</button>
+                ` : '';
+
+                const rowClickAction = `onclick="renderPeminjamPerDonatur('${d.nama}')"`;
+
+                body.innerHTML += `
+                    <tr ${rowClickAction} class="border-b hover:bg-purple-50/50 transition cursor-pointer">
+                        <td data-label="Nama Donatur" class="font-bold text-purple-900 font-cute">👤 ${d.nama}</td>
+                        <td data-label="Modal Awal" class="font-semibold text-gray-600">Rp ${formatRupiah(d.modal)}</td>
+                        <td data-label="Sedang Dipinjam" class="font-semibold text-rose-400">- Rp ${formatRupiah(dipinjam)}</td>
+                        <td data-label="Profit Bunga" class="font-semibold text-purple-500">+ Rp ${formatRupiah(profit)}</td>
+                        <td data-label="Sisa Kas" class="font-bold text-purple-900 bg-purple-50/50">Rp ${formatRupiah(sisaKas)}</td>
+                        <td data-label="Aksi Administrasi" onclick="event.stopPropagation()">
+                            <div class="flex gap-1 justify-end">${adminActions}
+                            <button onclick="generateDonaturInvoice(${index}, ${dipinjam}, ${profit}, ${sisaKas})" class="bg-purple-400 text-white px-2 py-1 rounded-xl text-xs font-cute">📄 Invoice</button></div>
+                        </td>
+                    </tr>`;
+            });
+
+            renderPeminjamPerDonatur(targetDonaturDetail);
+        }
+
+        // --- MANAJEMEN PENGGUNA/USER CREDENTIALS (DIFUNGSIKAN PENUH) ---
+        function renderUserManagementTable() {
+            const body = document.getElementById('user-management-table-body');
+            if(!body || currentUser !== "ADMIN") return;
+            body.innerHTML = '';
+
+            Object.keys(userCredentials).forEach((username) => {
+                const passwordAsli = userCredentials[username];
+                const roleBadge = username === 'ADMIN' ? 'bg-rose-50 text-rose-700 border-rose-100' : 'bg-purple-50 text-purple-700 border-purple-100';
+                const roleLabel = username === 'ADMIN' ? '🎛️ ADMIN' : '🤝 MITRA';
+                
+                const deleteButtonHtml = username === 'ADMIN' ? '' : `
+                    <button onclick="deleteUserCredential('${username}')" class="bg-rose-400 hover:bg-rose-500 text-white px-2 py-1 rounded-xl text-xs">Hapus</button>
+                `;
+
+                body.innerHTML += `
+                    <tr class="border-b hover:bg-gray-50 bg-white">
+                        <td data-label="Username / ID" class="font-black text-purple-900">${username}</td>
+                        <td data-label="Password">
+                            <div class="flex items-center justify-end gap-1">
+                                <span id="pwd-hidden-${username}" class="font-mono text-purple-300 font-bold tracking-widest">••••</span>
+                                <span id="pwd-shown-${username}" class="font-mono font-bold text-purple-800 hidden bg-purple-50 px-1 rounded">${passwordAsli}</span>
+                                <button onclick="togglePeekPassword('${username}')" class="text-[10px] bg-purple-50 text-purple-600 px-1.5 py-0.5 rounded-lg border border-purple-100">👁️ Intip</button>
+                            </div>
+                        </td>
+                        <td data-label="Hak Akses">
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-bold border ${roleBadge}">${roleLabel}</span>
+                        </td>
+                        <td data-label="Aksi Kontrol">
+                            <div class="flex gap-1 justify-end">
+                                <button onclick="changeUserPasswordPrompt('${username}')" class="bg-amber-400 text-white px-2 py-1 rounded-xl text-xs">Ganti</button>
+                                ${deleteButtonHtml}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function togglePeekPassword(username) {
+            const hiddenEl = document.getElementById(`pwd-hidden-${username}`);
+            const shownEl = document.getElementById(`pwd-shown-${username}`);
+            if(hiddenEl.classList.contains('hidden')) {
+                hiddenEl.classList.remove('hidden');
+                shownEl.classList.add('hidden');
+            } else {
+                hiddenEl.classList.add('hidden');
+                shownEl.classList.remove('hidden');
+            }
+        }
+
+        function changeUserPasswordPrompt(username) {
+            if(currentUser !== "ADMIN") return;
+            const newPassword = prompt(`Masukkan password baru untuk user [ ${username} ] :`, userCredentials[username]);
+            if (newPassword === null) return;
+            
+            const trimmed = newPassword.trim();
+            if (trimmed.length < 3) {
+                alert("Password minimal 3 karakter.");
+                return;
+            }
+
+            userCredentials[username] = trimmed;
+            localStorage.setItem('user_credentials', JSON.stringify(userCredentials));
+            alert(`Password diperbarui.`);
+            renderUserManagementTable();
+        }
+
+        function addNewUserPrompt() {
+            if(currentUser !== "ADMIN") return;
+            const usernameInput = prompt("Masukkan Username baru (Otomatis Kapital):").toUpperCase().trim();
+            if(!usernameInput) return;
+
+            if(userCredentials[usernameInput]) {
+                alert("Username sudah digunakan!");
+                return;
+            }
+
+            const passwordInput = prompt(`Masukkan Password awal:`, "12345");
+            if(passwordInput === null) return;
+
+            const trimmedPwd = passwordInput.trim();
+            if(trimmedPwd.length < 3) {
+                alert("Password minimal 3 karakter.");
+                return;
+            }
+
+            userCredentials[usernameInput] = trimmedPwd;
+            localStorage.setItem('user_credentials', JSON.stringify(userCredentials));
+
+            if(!donaturData.some(d => d.nama === usernameInput)) {
+                donaturData.push({ nama: usernameInput, modal: 0 });
+                localStorage.setItem('donateurs', JSON.stringify(donaturData));
+                populateSelects();
+                calculateDonaturKas();
+            }
+
+            alert(`User [ ${usernameInput} ] berhasil disimpan dan otomatis terdaftar sebagai Mitra Donatur.`);
+            renderUserManagementTable();
+        }
+
+        function deleteUserCredential(username) {
+            if(currentUser !== "ADMIN") return;
+            if(username === 'ADMIN') return;
+            
+            if(confirm(`Hapus hak akses log-in untuk [ ${username} ]? Note: Akun donatur utamanya tetap ada.`)) {
+                delete userCredentials[username];
+                localStorage.setItem('user_credentials', JSON.stringify(userCredentials));
+                renderUserManagementTable();
+            }
+        }
+
+        function renderPeminjamPerDonatur(namaDonatur) {
+            const listBody = document.getElementById('peminjam-donatur-body');
+            if(!listBody) return;
+            listBody.innerHTML = '';
+
+            if(!namaDonatur) {
+                listBody.innerHTML = `<tr><td class="p-4 text-center text-purple-300 bg-white rounded-2xl">Belum ada donatur terpilih.</td></tr>`;
+                return;
+            }
+
+            const filterLoans = loanData.filter(item => (item.sumber_donatur || 'ARKAM').toUpperCase() === namaDonatur.toUpperCase());
+            document.querySelector('#wrapper-peminjam-donatur h3').innerHTML = `📋 Riwayat Transaksi Nasabah: <span class="text-pink-500 font-cute font-bold">${namaDonatur.toUpperCase()}</span>`;
+
+            if(filterLoans.length === 0) {
+                listBody.innerHTML = `<tr><td class="p-4 text-center text-purple-300 bg-white rounded-2xl">Belum ada riwayat transaksi pinjaman.</td></tr>`;
+                return;
+            }
+
+            filterLoans.forEach(item => {
+                const totalBunga = item.jumlah_pinjam * (item.bunga / 100);
+                const totalBayar = item.jumlah_pinjam + totalBunga;
+                const statusBadge = item.status === 'Lunas' ? 'bg-purple-100 text-purple-700' : 'bg-rose-50 text-rose-700';
+                const infoKet = hitungKeteranganNasabah(item);
+
+                listBody.innerHTML += `
+                    <tr class="border-b hover:bg-gray-50 bg-white">
+                        <td data-label="Nama Nasabah" class="font-bold text-purple-900 text-right font-cute">${item.nama}</td>
+                        <td data-label="Tgl Ambil">${item.tgl_ambil.split('-').reverse().join('/')}</td>
+                        <td data-label="Tgl Tempo" class="text-rose-500 font-bold">${item.tgl_tempo.split('-').reverse().join('/')}</td>
+                        <td data-label="Pinjaman Pokok" class="font-medium text-gray-500">Rp ${formatRupiah(item.jumlah_pinjam)}</td>
+                        <td data-label="Bunga" class="font-medium">${item.bunga}%</td>
+                        <td data-label="Total Tagihan" class="font-bold text-purple-700">Rp ${formatRupiah(totalBayar)}</td>
+                        <td data-label="Status">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusBadge}">${item.status}</span>
+                        </td>
+                        <td data-label="Keterangan">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${infoKet.kelas}">${infoKet.teks}</span>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function searchData() {
+            const txt = document.getElementById('search-input').value.toLowerCase();
+            const stat = document.getElementById('filter-status').value;
+            const ketFilter = document.getElementById('filter-ket').value;
+            
+            const filterDonaturElem = document.getElementById('filter-donatur');
+            const don = filterDonaturElem && filterDonaturElem.value ? filterDonaturElem.value : (currentUser !== "ADMIN" ? currentUser : 'Semua');
+            
+            let hasil = loanData.filter(item => {
+                const donaturAsli = (item.sumber_donatur || 'ARKAM').toUpperCase();
+                if (currentUser !== "ADMIN" && currentUser !== donaturAsli) return false;
+                
+                const matchNama = item.nama.toLowerCase().includes(txt);
+                const matchStatus = (stat === 'Semua') || (item.status === stat);
+                const matchDonatur = (currentUser !== "ADMIN") ? true : ((don === 'Semua' || don === '') || (donaturAsli === don));
+                
+                const infoKet = hitungKeteranganNasabah(item);
+                const matchKet = (ketFilter === 'Semua') || (infoKet.teks === ketFilter);
+                
+                return matchNama && matchStatus && matchDonatur && matchKet;
+            });
+            
+            renderTable(hasil);
+        }
+
+        function renderTable(data = loanData) {
+            const tableBody = document.getElementById('loan-table-body');
+            if (!tableBody) return;
+            tableBody.innerHTML = '';
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = `<tr><td class="p-6 text-center text-purple-300 font-medium bg-white rounded-2xl">Tidak ada data transaksi pinjaman.</td></tr>`;
+                return;
+            }
+            
+            data.forEach((item) => {
+                const totalBunga = item.jumlah_pinjam * (item.bunga / 100);
+                const totalBayar = item.jumlah_pinjam + totalBunga;
+                const realIndex = loanData.indexOf(item);
+                const badgeColor = item.status === 'Lunas' ? 'bg-purple-100 text-purple-800 border-purple-200' : 'bg-rose-50 text-rose-800 border-rose-100';
+                const infoKet = hitungKeteranganNasabah(item);
+
+                const aksiTombol = currentUser === "ADMIN" ? `
+                    <button onclick="editData(${realIndex})" class="bg-amber-400 text-white px-2 py-1 rounded-xl text-xs">✏️ Edit</button>
+                    <button onclick="deleteData(${realIndex})" class="bg-rose-400 text-white px-2 py-1 rounded-xl text-xs">🗑️ Hapus</button>
+                ` : '';
+
+                tableBody.innerHTML += `
+                    <tr class="border-b bg-white">
+                        <td data-label="Nama Nasabah" class="font-bold text-purple-900 font-cute">${item.nama}</td>
+                        <td data-label="Donatur" class="text-purple-600 font-bold bg-purple-50/50 text-center rounded-lg">${(item.sumber_donatur || 'ARKAM').toUpperCase()}</td>
+                        <td data-label="Tgl Ambil">${item.tgl_ambil.split('-').reverse().join('/')}</td>
+                        <td data-label="Tgl Tempo" class="text-rose-400 font-bold">${item.tgl_tempo.split('-').reverse().join('/')}</td>
+                        <td data-label="Tenor" class="font-medium">${item.tenor} Bln</td>
+                        <td data-label="Pinjaman Pokok" class="font-medium">Rp ${formatRupiah(item.jumlah_pinjam)}</td>
+                        <td data-label="Bunga" class="font-medium">${item.bunga}%</td>
+                        <td data-label="Total Tagihan" class="font-bold text-purple-700">Rp ${formatRupiah(totalBayar)}</td>
+                        <td data-label="Status">
+                            <span class="px-2 py-0.5 rounded-full border ${badgeColor}">${item.status}</span>
+                        </td>
+                        <td data-label="Keterangan">
+                            <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold ${infoKet.kelas}">${infoKet.teks}</span>
+                        </td>
+                        <td data-label="Aksi">
+                            <div class="flex gap-1 justify-end">
+                                ${aksiTombol}
+                                <button onclick="generateInvoice(${realIndex})" class="bg-purple-400 text-white px-2 py-1 rounded-xl text-xs font-cute font-bold">📄 Nota</button>
+                            </div>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function generateDonaturInvoice(index, dipinjam, profit, sisaKas) {
+            const d = donaturData[index];
+            document.getElementById('invoice-main-title').innerText = "INVESTMENT NOTA";
+            document.getElementById('inv-recipient-title').innerText = "Investor:";
+            document.getElementById('inv-sub-recipient').innerText = "Mitra Donatur TRIANA";
+            document.getElementById('inv-no').innerText = `#INV-DON/${1000 + index + 1}`;
+            document.getElementById('inv-tgl-cetak').innerText = new Date().toLocaleDateString('id-ID');
+            document.getElementById('inv-nama').innerText = d.nama;
+            document.getElementById('inv-nama-tandatangan').innerText = d.nama;
+            document.getElementById('inv-meta-1').innerHTML = `Tipe: <b>Donatur</b>`;
+            document.getElementById('inv-meta-2').innerHTML = `Status: <b class="text-purple-600">Aktif ✨</b>`;
+
+            document.getElementById('inv-table-head').innerHTML = `
+                <tr class="bg-purple-200 text-purple-900 uppercase text-[10px] font-bold font-cute">
+                    <th class="p-2.5 text-left">Komponen Dana</th>
+                    <th class="p-2.5 text-right w-1/3">Jumlah</th>
+                </tr>`;
+                
+            document.getElementById('inv-table-body').innerHTML = `
+                <tr><td class="p-2.5 border-2 border-purple-100">Modal Penyertaan Awal</td><td class="p-2.5 border-2 border-purple-100 text-right font-bold text-purple-900">Rp ${formatRupiah(d.modal)}</td></tr>
+                <tr><td class="p-2.5 border-2 border-purple-100">Sedang Dipinjam</td><td class="p-2.5 border-2 border-purple-100 text-right font-bold text-rose-500">- Rp ${formatRupiah(dipinjam)}</td></tr>
+                <tr><td class="p-2.5 border-2 border-purple-100">Bagi Hasil Keuntungan</td><td class="p-2.5 border-2 border-purple-100 text-right font-bold text-purple-600">+ Rp ${formatRupiah(profit)}</td></tr>`;
+                
+            document.getElementById('inv-table-foot').innerHTML = `
+                <tr class="font-bold bg-purple-300 text-purple-900 font-cute">
+                    <td class="p-2.5 text-right uppercase text-[10px]">Sisa Kas Bersih</td>
+                    <td class="p-2.5 text-right">Rp ${formatRupiah(sisaKas)}</td>
+                </tr>`;
+
+            document.getElementById('modal-nota').classList.remove('hidden');
+        }
+
+        function generateInvoice(index) {
+            const item = loanData[index];
+            const subtotalBunga = item.jumlah_pinjam * (item.bunga / 100);
+            document.getElementById('invoice-main-title').innerText = "INVOICE TAGIHAN";
+            document.getElementById('inv-recipient-title').innerText = "Ditujukan Kepada:";
+            document.getElementById('inv-sub-recipient').innerText = "Mitra Bersama";
+            document.getElementById('inv-no').innerText = `#TRN-LOAN/${1000 + index + 1}`;
+            document.getElementById('inv-tgl-cetak').innerText = new Date().toLocaleDateString('id-ID');
+            document.getElementById('inv-nama').innerText = item.nama;
+            document.getElementById('inv-nama-tandatangan').innerText = item.nama;
+            document.getElementById('inv-meta-1').innerHTML = `Tgl Ambil: <b>${item.tgl_ambil.split('-').reverse().join('/')}</b>`;
+            document.getElementById('inv-meta-2').innerHTML = `Tempo: <b class="text-rose-500">${item.tgl_tempo.split('-').reverse().join('/')}</b>`;
+
+            document.getElementById('inv-table-head').innerHTML = `
+                <tr class="bg-purple-200 text-purple-900 uppercase text-[10px] font-bold font-cute">
+                    <th class="p-2.5 text-left">Deskripsi</th>
+                    <th class="p-2.5 text-right">Pokok</th>
+                    <th class="p-2.5 text-right">Subtotal</th>
+                </tr>`;
+            document.getElementById('inv-table-body').innerHTML = `
+                <tr><td class="p-2.5 border-2 border-purple-100">Pinjaman Pokok</td><td class="p-2.5 border-2 border-purple-100 text-right font-bold">Rp ${formatRupiah(item.jumlah_pinjam)}</td><td class="p-2.5 border-2 border-purple-100 text-right font-bold">Rp ${formatRupiah(item.jumlah_pinjam)}</td></tr>
+                <tr><td class="p-2.5 border-2 border-purple-100">Bunga Administrasi</td><td class="p-2.5 border-2 border-purple-100 text-right">${item.bunga}%</td><td class="p-2.5 border-2 border-purple-100 text-right font-bold text-purple-600">Rp ${formatRupiah(subtotalBunga)}</td></tr>`;
+            document.getElementById('inv-table-foot').innerHTML = `
+                <tr class="font-bold bg-purple-300 text-purple-900 font-cute">
+                    <td colspan="2" class="p-2.5 text-right uppercase text-[10px]">Total Kewajiban</td>
+                    <td class="p-2.5 text-right">Rp ${formatRupiah(item.jumlah_pinjam + subtotalBunga)}</td>
+                </tr>`;
+                
+            document.getElementById('modal-nota').classList.remove('hidden');
+        }
+
+        function generateMonthlyRecap() {
+            const rekapBody = document.getElementById('rekap-table-body');
+            if (!rekapBody) return;
+            rekapBody.innerHTML = '';
+            
+            const lunasData = loanData.filter(item => {
+                const donaturAsli = (item.sumber_donatur || 'ARKAM').toUpperCase();
+                return item.status === 'Lunas' && (currentUser === "ADMIN" || currentUser === donaturAsli);
+            });
+            
+            if (lunasData.length === 0) {
+                rekapBody.innerHTML = `<tr><td class="p-6 text-center text-purple-300 bg-white rounded-2xl">Belum ada rekap data lunas.</td></tr>`;
+                return;
+            }
+            
+            let rekapObj = {};
+            lunasData.forEach(item => {
+                const dateParts = item.tgl_ambil.split('-');
+                const keyBulanTahun = `${namaBulan[parseInt(dateParts[1]) - 1]} ${dateParts[0]}`;
+                if (!rekapObj[keyBulanTahun]) rekapObj[keyBulanTahun] = { pokok: 0, bunga: 0 };
+                rekapObj[keyBulanTahun].pokok += item.jumlah_pinjam;
+                rekapObj[keyBulanTahun].bunga += (item.jumlah_pinjam * (item.bunga / 100));
+            });
+            
+            for (const [bulanTahun, total] of Object.entries(rekapObj)) {
+                rekapBody.innerHTML += `
+                    <tr class="border-b bg-white">
+                        <td data-label="Bulan & Tahun" class="font-bold text-purple-900 font-cute">${bulanTahun}</td>
+                        <td data-label="Dana Pokok Kembali" class="text-purple-600 font-semibold">Rp ${formatRupiah(total.pokok)}</td>
+                        <td data-label="Pendapatan Bunga" class="text-indigo-500 font-semibold">+ Rp ${formatRupiah(total.bunga)}</td>
+                        <td data-label="Total Kas Masuk" class="font-bold text-purple-900 bg-purple-50/50">Rp ${formatRupiah(total.pokok + total.bunga)}</td>
+                    </tr>`;
+            }
+        }
+
+        function saveData(event) {
+            event.preventDefault();
+            if(currentUser !== "ADMIN") return;
+            const id = document.getElementById('edit-id').value;
+            const newData = {
+                nama: document.getElementById('nama').value,
+                sumber_donatur: document.getElementById('sumber_donatur').value.toUpperCase(),
+                tgl_ambil: document.getElementById('tgl_ambil').value,
+                tgl_tempo: document.getElementById('tgl_tempo').value,
+                tenor: parseInt(document.getElementById('tenor').value),
+                jumlah_pinjam: parseFloat(document.getElementById('jumlah_pinjam').value),
+                bunga: parseFloat(document.getElementById('bunga').value),
+                status: document.getElementById('status').value,
+            };
+            if (id === '') { loanData.push(newData); } else { loanData[id] = newData; }
+            localStorage.setItem('loans', JSON.stringify(loanData));
+            closeInputModal();
+            searchData(); 
+        }
+
+        function editData(index) {
+            if(currentUser !== "ADMIN") return;
+            const data = loanData[index];
+            document.getElementById('edit-id').value = index;
+            document.getElementById('nama').value = data.nama;
+            document.getElementById('sumber_donatur').value = (data.sumber_donatur || 'ARKAM').toUpperCase();
+            document.getElementById('tgl_ambil').value = data.tgl_ambil;
+            document.getElementById('tgl_tempo').value = data.tgl_tempo;
+            document.getElementById('tenor').value = data.tenor;
+            document.getElementById('jumlah_pinjam').value = data.jumlah_pinjam;
+            document.getElementById('bunga').value = data.bunga;
+            document.getElementById('status').value = data.status;
+            calculateTotalForm();
+            
+            document.getElementById('tgl_tempo').addEventListener('change', updateFormKetPreview);
+            document.getElementById('status').addEventListener('change', updateFormKetPreview);
+            updateFormKetPreview();
+            
+            document.getElementById('form-title').innerText = "Edit Data Pinjaman";
+            document.getElementById('modal-input-pinjaman').classList.remove('hidden');
+        }
+
+        function deleteData(index) {
+            if (currentUser !== "ADMIN") return;
+            if (confirm("Hapus data pinjaman nasabah ini?")) {
+                loanData.splice(index, 1);
+                localStorage.setItem('loans', JSON.stringify(loanData));
+                searchData();
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('loan-form').reset();
+            document.getElementById('edit-id').value = '';
+            document.getElementById('total').value = '';
+            const previewInput = document.getElementById('form-ket-preview');
+            if(previewInput) {
+                previewInput.value = '';
+                previewInput.className = "w-full p-2.5 bg-gray-50 border-2 border-purple-100 outline-none font-bold text-purple-400 text-xs text-center rounded-2xl";
+            }
+        }
+
+        function gantiTema(tema) {
+            const body = document.body;
+            
+            document.getElementById('check-girly').classList.add('hidden');
+            document.getElementById('check-elegant').classList.add('hidden');
+            document.getElementById('check-neutral').classList.add('hidden');
+            document.getElementById('check-' + tema).classList.remove('hidden');
+
+            body.classList.remove('theme-elegant', 'theme-neutral');
+            
+            if (tema === 'girly') {
+                body.style.backgroundColor = "#f6f0ff";
+            } else if (tema === 'elegant') {
+                body.classList.add('theme-elegant');
+                body.style.backgroundColor = "#1a1625";
+            } else if (tema === 'neutral') {
+                body.classList.add('theme-neutral');
+                body.style.backgroundColor = "#f1f5f9";
+            }
+            localStorage.setItem('tema_pilihan', tema);
+        }
+
+        if(!localStorage.getItem('donateurs')) {
+            localStorage.setItem('donateurs', JSON.stringify(donaturData));
+        }
+        if(!localStorage.getItem('user_credentials')) {
+            localStorage.setItem('user_credentials', JSON.stringify(userCredentials));
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const temaTerakhir = localStorage.getItem('tema_pilihan') || 'girly';
+            gantiTema(temaTerakhir);
+        });
+
+        populateSelects();
+    </script>
+</body>
+</html>"""
+
+with open("DANA_fixed.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("File successfully created!")
